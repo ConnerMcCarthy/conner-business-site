@@ -42,7 +42,7 @@ export default function Navbar({ logo, links, cta }: NavbarProps) {
         <div className="hidden lg:block">
           <Link
             href={cta.href}
-            className="rounded-full bg-[#e56a2e] px-6 py-3 text-xs font-bold uppercase tracking-[0.05em] text-white transition-colors hover:bg-[#cd5620]"
+            className="rounded-full bg-[#c2501a] px-6 py-3 text-sm font-bold uppercase tracking-[0.05em] text-white transition-colors hover:bg-[#a84314]"
           >
             {cta.label}
           </Link>
@@ -81,7 +81,7 @@ export default function Navbar({ logo, links, cta }: NavbarProps) {
             ))}
             <Link
               href={cta.href}
-              className="mt-2 inline-flex w-fit rounded-full bg-[#e56a2e] px-5 py-2.5 text-xs font-bold uppercase tracking-[0.05em] text-white transition-colors hover:bg-[#cd5620]"
+              className="mt-2 inline-flex w-fit rounded-full bg-[#c2501a] px-5 py-2.5 text-sm font-bold uppercase tracking-[0.05em] text-white transition-colors hover:bg-[#a84314]"
               onClick={() => setIsOpen(false)}
             >
               {cta.label}

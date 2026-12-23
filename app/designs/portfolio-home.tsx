@@ -97,11 +97,11 @@ export default function Theme5Home() {
     : workSamples.filter(item => item.category === activeFilter);
 
   const socialLinks = [
-    { name: "Instagram", icon: "📷", url: "#", color: "hover:text-pink-600" },
-    { name: "Behance", icon: "🎨", url: "#", color: "hover:text-blue-600" },
-    { name: "LinkedIn", icon: "💼", url: "#", color: "hover:text-blue-700" },
-    { name: "Twitter", icon: "🐦", url: "#", color: "hover:text-sky-500" },
-    { name: "Dribbble", icon: "🏀", url: "#", color: "hover:text-pink-500" },
+    { name: "Instagram", icon: "📷", url: "https://www.instagram.com", color: "hover:text-pink-600" },
+    { name: "Behance", icon: "🎨", url: "https://www.behance.net", color: "hover:text-blue-600" },
+    { name: "LinkedIn", icon: "💼", url: "https://www.linkedin.com", color: "hover:text-blue-700" },
+    { name: "Twitter", icon: "🐦", url: "https://x.com", color: "hover:text-sky-500" },
+    { name: "Dribbble", icon: "🏀", url: "https://dribbble.com", color: "hover:text-pink-500" },
   ];
 
   return (
@@ -115,7 +115,7 @@ export default function Theme5Home() {
           <a href="#" className="text-lg font-semibold tracking-tight text-neutral-900">
             Alex Morgan
           </a>
-          <nav className="hidden items-center gap-8 text-sm font-medium text-neutral-600 md:flex">
+          <nav className="flex items-center gap-5 text-sm font-medium text-neutral-600 md:gap-8">
             <a className="transition-colors hover:text-neutral-900" href="#work">
               Work
             </a>
@@ -144,7 +144,7 @@ export default function Theme5Home() {
         
         <FadeInSection>
         <div className="relative z-10 mx-auto max-w-4xl px-4 text-center">
-          <h1 className="text-5xl font-light tracking-tight text-white md:text-6xl lg:text-7xl">
+          <h1 className="text-4xl font-light tracking-tight text-white sm:text-5xl md:text-6xl lg:text-7xl">
             Creative Designer
             <br />
             <span className="font-normal text-white/90">& Photographer</span>
@@ -171,64 +171,68 @@ export default function Theme5Home() {
       </section>
 
       {/* Work Samples - Portfolio Grid */}
-      <section id="work" className="mx-auto max-w-7xl scroll-mt-36 px-4 py-20 md:py-28">
+      <section id="work" className="mx-auto max-w-6xl scroll-mt-28 px-4 py-14 md:px-6 md:py-20">
         <FadeInSection>
-        <div className="mb-12 text-center">
+        <div className="mb-8 text-center">
           <h2 className="text-3xl font-light tracking-tight text-neutral-900 md:text-4xl">
             Selected Work
           </h2>
           <p className="mx-auto mt-3 max-w-lg text-neutral-600">
             A curated selection of projects spanning design, photography, and digital art.
           </p>
-          {/* Video / Picture toggle with sliding highlight */}
-          <div className="mt-6 flex justify-center">
-            <div className="relative inline-flex rounded-full border border-neutral-300 bg-neutral-100 p-1">
-              <div
-                className="absolute top-1 bottom-1 rounded-full bg-neutral-900 transition-all duration-200 ease-out"
-                style={{
-                  left: "4px",
-                  width: "calc(50% - 4px)",
-                  transform: workViewMode === "image" ? "translateX(100%)" : "translateX(0)",
-                }}
-              />
-              <button
-                type="button"
-                onClick={() => setWorkViewMode("video")}
-                className={`relative z-10 rounded-full px-5 py-2 text-sm font-medium transition-colors ${
-                  workViewMode === "video" ? "text-white" : "text-neutral-600 hover:text-neutral-900"
-                }`}
-              >
-                Video
-              </button>
-              <button
-                type="button"
-                onClick={() => setWorkViewMode("image")}
-                className={`relative z-10 rounded-full px-5 py-2 text-sm font-medium transition-colors ${
-                  workViewMode === "image" ? "text-white" : "text-neutral-600 hover:text-neutral-900"
-                }`}
-              >
-                Picture
-              </button>
-            </div>
-          </div>
         </div>
 
-        {/* Filter buttons */}
-        <div className="mb-12 flex flex-wrap justify-center gap-3">
-          {categories.map((cat) => (
+        {/* Filters and Video / Picture toggle: one row from md up */}
+        <div className="mb-8 flex flex-col items-center gap-4 md:flex-row md:justify-between">
+          <div className="flex flex-wrap justify-center gap-2 md:gap-3">
+            {categories.map((cat) => (
+              <button
+                key={cat}
+                type="button"
+                aria-pressed={activeFilter === cat}
+                onClick={() => setActiveFilter(cat)}
+                className={`rounded-full border px-4 py-2 text-sm font-medium transition-all md:px-5 ${
+                  activeFilter === cat
+                    ? "border-neutral-900 bg-neutral-900 text-white"
+                    : "border-neutral-300 bg-white text-neutral-600 hover:border-neutral-400 hover:text-neutral-900"
+                }`}
+              >
+                {cat.charAt(0).toUpperCase() + cat.slice(1)}
+              </button>
+            ))}
+          </div>
+          <div className="relative inline-grid shrink-0 grid-cols-2 rounded-full border border-neutral-300 bg-neutral-100 p-1">
+            <div
+              className="absolute top-1 bottom-1 rounded-full bg-neutral-900 transition-all duration-200 ease-out"
+              style={{
+                left: "4px",
+                width: "calc(50% - 4px)",
+                transform: workViewMode === "image" ? "translateX(100%)" : "translateX(0)",
+              }}
+            />
             <button
-              key={cat}
-              onClick={() => setActiveFilter(cat)}
-              className={`rounded-full border px-5 py-2 text-sm font-medium transition-all ${
-                activeFilter === cat
-                  ? "border-neutral-900 bg-neutral-900 text-white"
-                  : "border-neutral-300 bg-white text-neutral-600 hover:border-neutral-400 hover:text-neutral-900"
+              type="button"
+              aria-pressed={workViewMode === "video"}
+              onClick={() => setWorkViewMode("video")}
+              className={`relative z-10 rounded-full px-5 py-1.5 text-sm font-medium transition-colors ${
+                workViewMode === "video" ? "text-white" : "text-neutral-600 hover:text-neutral-900"
               }`}
             >
-              {cat.charAt(0).toUpperCase() + cat.slice(1)}
+              Video
             </button>
-          ))}
+            <button
+              type="button"
+              aria-pressed={workViewMode === "image"}
+              onClick={() => setWorkViewMode("image")}
+              className={`relative z-10 rounded-full px-5 py-1.5 text-sm font-medium transition-colors ${
+                workViewMode === "image" ? "text-white" : "text-neutral-600 hover:text-neutral-900"
+              }`}
+            >
+              Picture
+            </button>
+          </div>
         </div>
+        </FadeInSection>
 
         {/* Portfolio Grid */}
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -266,13 +270,12 @@ export default function Theme5Home() {
             </div>
           ))}
         </div>
-        </FadeInSection>
       </section>
 
       {/* About - Personal & Personality */}
-      <section id="about" className="ml-auto mr-4 max-w-5xl scroll-mt-36 px-4 py-20 md:mr-8 md:py-28 lg:mr-16">
+      <section id="about" className="mx-auto max-w-6xl scroll-mt-28 px-4 py-14 md:px-6 md:py-20">
         <FadeInSection>
-        <div className="grid gap-16 md:grid-cols-2 md:items-start md:gap-24 lg:gap-32">
+        <div className="grid gap-10 md:grid-cols-2 md:items-start md:gap-16">
           <div>
             <div className="aspect-[3/4] max-w-md overflow-hidden rounded-lg border border-neutral-200 bg-neutral-100">
               <Image
@@ -364,6 +367,8 @@ export default function Theme5Home() {
               <a
                 key={social.name}
                 href={social.url}
+                target="_blank"
+                rel="noopener noreferrer"
                 className={`flex items-center gap-3 rounded-lg border border-neutral-300 bg-white px-6 py-3 text-sm font-medium text-neutral-700 transition-all hover:border-neutral-400 hover:shadow-md ${social.color}`}
               >
                 <span className="text-xl">{social.icon}</span>
@@ -397,7 +402,7 @@ export default function Theme5Home() {
               <div className="mt-1 text-sm text-neutral-500">Email me</div>
             </a>
             
-            <div className="grid gap-6 sm:grid-cols-2">
+            <div className="grid grid-cols-1 gap-3.5 min-[901px]:grid-cols-3">
               <a
                 href="tel:+15551234567"
                 className="block rounded-lg border border-neutral-300 bg-white p-6 text-center transition-all hover:border-neutral-400 hover:shadow-md"
@@ -407,7 +412,7 @@ export default function Theme5Home() {
                 <div className="mt-1 text-sm text-neutral-500">Call me</div>
               </a>
               <a
-                href="#"
+                href="mailto:alex@example.com?subject=Schedule%20a%20call"
                 className="block rounded-lg border border-neutral-300 bg-white p-6 text-center transition-all hover:border-neutral-400 hover:shadow-md"
               >
                 <div className="text-2xl mb-2">📅</div>
@@ -415,7 +420,7 @@ export default function Theme5Home() {
                 <div className="mt-1 text-sm text-neutral-500">Book time</div>
               </a>
               <a
-                href="#"
+                href="mailto:alex@example.com?subject=Project%20inquiry"
                 className="block rounded-lg border border-neutral-300 bg-white p-6 text-center transition-all hover:border-neutral-400 hover:shadow-md"
               >
                 <div className="text-2xl mb-2">💬</div>
@@ -431,16 +436,8 @@ export default function Theme5Home() {
       {/* Footer - Minimal */}
       <footer className="border-t border-neutral-200 bg-white">
         <FadeInSection>
-        <div className="mx-auto flex max-w-6xl flex-col items-center gap-4 px-4 py-12 text-sm text-neutral-600 md:flex-row md:justify-between">
+        <div className="mx-auto flex max-w-6xl flex-col items-center gap-4 px-4 py-10 text-sm text-neutral-600 md:px-6">
           <div>© {new Date().getFullYear()} Alex Morgan. All rights reserved.</div>
-          <div className="flex gap-6">
-            <a href="#" className="transition-colors hover:text-neutral-900">
-              Privacy
-            </a>
-            <a href="#" className="transition-colors hover:text-neutral-900">
-              Terms
-            </a>
-          </div>
         </div>
         </FadeInSection>
       </footer>

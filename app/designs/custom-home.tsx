@@ -78,7 +78,7 @@ export default function Theme6Home() {
         <section id="home" className="relative min-h-[80vh] overflow-hidden rounded-2xl scroll-mt-36">
           <div className="relative min-h-[80vh]">
             {/* Left content stays constrained */}
-            <div className="mx-auto grid min-h-[80vh] max-w-6xl grid-cols-1 gap-12 px-4 py-20 md:grid-cols-2 md:items-end md:gap-16 md:px-6">
+            <div className="mx-auto grid grid-cols-1 gap-3.5 min-[901px]:grid-cols-3 min-h-[80vh] max-w-6xl px-4 py-20 md:items-end md:px-6">
               <div className="max-w-xl text-center md:text-left">
                 <h1 className="text-4xl font-bold leading-tight tracking-tight text-neutral-900 md:text-5xl lg:text-6xl">
                   Grow Your <span className="text-purple-500">Business</span> with Stunning Websites

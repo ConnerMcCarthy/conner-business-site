@@ -9,13 +9,16 @@
   --border: rgba(15, 23, 42, 0.14);
   --active: #111827;
   --shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
-  --topbar-height: 5.5rem;
+  --topbar-height: 3.5rem;
 }
 
 /* ===================== */
 /* THEME 1 — CLEAN + MODERN */
 /* ===================== */
 html[data-theme="theme1"] {
+  /* no sample switcher bar on the main homepage */
+  --topbar-height: 0px;
+
   /* slightly denser blue background */
   --bg: #eef2f9;
 
@@ -72,7 +75,7 @@ body {
   font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
 }
 
-/* ---------- Top bar (theme switcher) — blue gradient in all themes ---------- */
+/* ---------- Top bar (theme switcher) — neutral slate in all themes ---------- */
 .topbar {
   position: sticky;
   top: 0;
@@ -82,10 +85,10 @@ body {
   justify-content: space-between;
   align-items: center;
   gap: 12px;
-  padding: 14px 18px;
+  padding: 8px 16px;
   padding-right: 2rem; /* pr-8: clip last pill to hint "more" (iOS/Instagram pattern) */
   border-bottom: 1px solid rgba(255, 255, 255, 0.15);
-  background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 45%, #2563eb 100%);
+  background: #0f172a;
   box-shadow: 0 2px 12px rgba(0, 0, 0, 0.15);
   backdrop-filter: blur(10px);
   overflow-x: auto;
@@ -149,30 +152,32 @@ a.btn.primary {
   min-width: fit-content;
 }
 .topbar .btn {
-  color: #e2e8f0;
-  background: rgba(0, 0, 0, 0.25);
-  border-color: rgba(255, 255, 255, 0.2);
+  padding: 6px 12px;
+  font-size: 14px;
+  white-space: nowrap;
+  color: #cbd5e1;
+  background: transparent;
+  border-color: transparent;
 }
 .topbar .btn:hover {
-  background: rgba(0, 0, 0, 0.35);
+  background: rgba(255, 255, 255, 0.1);
   color: #fff;
-  border-color: rgba(255, 255, 255, 0.3);
 }
 .topbar .btn.active {
-  background: #fff;
-  border-color: #fff;
-  color: #1e40af;
+  background: rgba(255, 255, 255, 0.18);
+  border-color: rgba(255, 255, 255, 0.35);
+  color: #fff;
 }
 
 .topbar .btn.btn-contact {
-  background: #ef4444;
-  border-color: #dc2626;
-  color: #fff;
+  background: #fff;
+  border-color: #fff;
+  color: #0f172a;
 }
 .topbar .btn.btn-contact:hover {
-  background: #dc2626;
-  border-color: #b91c1c;
-  color: #fff;
+  background: #e2e8f0;
+  border-color: #e2e8f0;
+  color: #0f172a;
 }
 
 /* ---------- Page layout ---------- */
@@ -228,12 +233,6 @@ a.btn {
 }
 
 /* ---------- Cards ---------- */
-.grid {
-  display: grid;
-  gap: 14px;
-  grid-template-columns: repeat(3, 1fr);
-}
-
 .card {
   border: 1px solid var(--border);
   background: var(--card);
@@ -292,9 +291,6 @@ a.btn {
   .h1 {
     font-size: 34px;
   }
-  .grid {
-    grid-template-columns: 1fr;
-  }
   .split {
     grid-template-columns: 1fr;
   }
@@ -311,4 +307,9 @@ html[data-theme="theme4"] .themePage[data-page="theme4"] { display: block; }
 html[data-theme="theme7"] {
   --bg: #f6f6f8;
   --text: #0f172a;
+}
+
+html[data-theme="theme8"] {
+  --bg: #f7f1e3;
+  --text: #1c2a22;
 }

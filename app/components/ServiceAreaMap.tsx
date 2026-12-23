@@ -1,18 +1,35 @@
 "use client";
 
+import { latLng } from "leaflet";
 import { MapContainer, TileLayer, Circle } from "react-leaflet";
 import "leaflet/dist/leaflet.css";
 
-// Columbus, NC coordinates - 20 mile radius
+// Defaults: Columbus, NC coordinates - 20 mile radius
 const CENTER: [number, number] = [35.2532, -82.1445];
 const RADIUS_METERS = 20 * 1609.34;
 
-export default function ServiceAreaMap() {
+type ServiceAreaMapProps = {
+  center?: [number, number];
+  radiusMeters?: number;
+  color?: string;
+  /** Pick the zoom that fits the whole circle instead of the default zoom 9. */
+  fitCircle?: boolean;
+};
+
+export default function ServiceAreaMap({
+  center = CENTER,
+  radiusMeters = RADIUS_METERS,
+  color = "#d946ef",
+  fitCircle = false,
+}: ServiceAreaMapProps) {
+  const view = fitCircle
+    ? { bounds: latLng(center).toBounds(radiusMeters * 2), boundsOptions: { padding: [4, 4] as [number, number] } }
+    : { center, zoom: 9 };
+
   return (
     <div className="h-[400px] w-full md:h-[450px] [&_.leaflet-container]:cursor-default [&_.leaflet-container]:pointer-events-none">
       <MapContainer
-        center={CENTER}
-        zoom={9}
+        {...view}
         className="h-full w-full"
         dragging={false}
         zoomControl={false}
@@ -28,11 +45,11 @@ export default function ServiceAreaMap() {
           url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
         />
         <Circle
-          center={CENTER}
-          radius={RADIUS_METERS}
+          center={center}
+          radius={radiusMeters}
           pathOptions={{
-            color: "#d946ef",
-            fillColor: "#d946ef",
+            color,
+            fillColor: color,
             fillOpacity: 0.2,
             weight: 2,
           }}

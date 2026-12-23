@@ -6,8 +6,7 @@ export const siteContent = {
     links: [
       { label: "About Us", href: "#about" },
       { label: "Services", href: "#services" },
-      { label: "Pricing", href: "#pricing" },
-      { label: "Client Center", href: "#client-center" },
+      { label: "Benefits", href: "#benefits" },
     ],
     cta: {
       label: "START THE CONVERSATION",
@@ -29,9 +28,21 @@ export const siteContent = {
     },
   },
   features: [
-    { title: "Real People" },
-    { title: "Real Connections" },
-    { title: "Real Results" },
+    {
+      title: "Real People",
+      text: "A dedicated accountant who knows your business.",
+      icon: "people" as const,
+    },
+    {
+      title: "Real Connections",
+      text: "Check-ins all year, not just at tax time.",
+      icon: "handshake" as const,
+    },
+    {
+      title: "Real Results",
+      text: "Clear numbers and a plan to keep more of what you earn.",
+      icon: "chart" as const,
+    },
   ],
   splitSection: {
     heading: "Break Free from Financial Blind Spots",
@@ -46,8 +57,8 @@ export const siteContent = {
     },
     overlay: {
       text: "It's time to make your finances work smarter year-round.",
-      ctaLabel: "START THE CONVERSATION",
-      ctaHref: "#contact",
+      ctaLabel: "See how we help",
+      ctaHref: "#services",
     },
   },
   benefitsBand: {
@@ -56,14 +67,17 @@ export const siteContent = {
       {
         title: "Reduced Tax Burden",
         subtitle: "Through year-round planning",
+        icon: "receipt" as const,
       },
       {
         title: "Peace of Mind",
         subtitle: "That your accounting is accurate",
+        icon: "shield" as const,
       },
       {
         title: "Strategic Guidance",
-        subtitle: "for business growth",
+        subtitle: "For business growth",
+        icon: "compass" as const,
       },
     ],
     cta: {
@@ -75,7 +89,13 @@ export const siteContent = {
     links: [
       { label: "About Us", href: "#about" },
       { label: "Services", href: "#services" },
-      { label: "Contact", href: "#contact" },
+      { label: "Benefits", href: "#benefits" },
     ],
+    contact: {
+      heading: "Start the conversation",
+      phone: { label: "(555) 555-0142", href: "tel:+15555550142" },
+      email: { label: "hello@example.com", href: "mailto:hello@example.com" },
+      address: ["123 Sample Street, Suite 100", "Anytown, SC 00000"],
+    },
   },
 };

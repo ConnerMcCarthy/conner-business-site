@@ -20,10 +20,10 @@ const NAV_ITEMS: { id: Section; label: string }[] = [
   { id: "contact", label: "Contact" },
 ];
 
-function getNextSection(current: Section): Section | null {
+function getNextSection(current: Section) {
   const idx = NAV_ITEMS.findIndex((n) => n.id === current);
   if (idx < 0 || idx >= NAV_ITEMS.length - 1) return null;
-  return NAV_ITEMS[idx + 1].id;
+  return NAV_ITEMS[idx + 1];
 }
 
 function NextSectionButton({
@@ -39,11 +39,10 @@ function NextSectionButton({
     <div className="mt-auto flex flex-shrink-0 justify-center pb-8 pt-8">
       <button
         type="button"
-        onClick={() => onNext(next)}
-        className="flex items-center justify-center gap-2 rounded-xl border border-stone-200 bg-white px-6 py-3 text-stone-700 shadow-sm transition-all hover:border-fuchsia-300 hover:bg-fuchsia-50 hover:text-fuchsia-700"
-        aria-label={`Go to next section`}
+        onClick={() => onNext(next.id)}
+        className="flex items-center justify-center gap-2 rounded-xl border border-stone-200 bg-white px-6 py-3 text-sm font-semibold text-stone-700 shadow-sm transition-all hover:border-fuchsia-300 hover:bg-fuchsia-50 hover:text-fuchsia-700"
       >
-        <span className="text-fuchsia-500">▼</span>
+        Next: {next.label} →
       </button>
     </div>
   );
@@ -52,8 +51,7 @@ function NextSectionButton({
 export default function CritterSitter() {
   const [activeSection, setActiveSection] = useState<Section>("home");
   const [activeTestimonial, setActiveTestimonial] = useState(0);
-  const [contactStatus, setContactStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
-  const [contactError, setContactError] = useState<string | null>(null);
+  const [contactSent, setContactSent] = useState(false);
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const sectionRef = useRef<HTMLElement>(null);
 
@@ -62,35 +60,10 @@ export default function CritterSitter() {
     setMobileNavOpen(false);
   }
 
-  async function handleContactSubmit(e: React.FormEvent<HTMLFormElement>) {
+  function handleContactSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    const form = e.currentTarget;
-    const formData = new FormData(form);
-    const name = formData.get("name") as string;
-    const email = formData.get("email") as string;
-    const dogInfo = formData.get("dogInfo") as string;
-    const message = formData.get("message") as string;
-
-    setContactStatus("loading");
-    setContactError(null);
-
-    try {
-      const res = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, email, dogInfo, message }),
-      });
-      const data = await res.json();
-
-      if (!res.ok) {
-        throw new Error(data.error || "Failed to send");
-      }
-      setContactStatus("success");
-      form.reset();
-    } catch (err) {
-      setContactStatus("error");
-      setContactError(err instanceof Error ? err.message : "Something went wrong.");
-    }
+    // Demo only: nothing is sent anywhere.
+    setContactSent(true);
   }
 
   useEffect(() => {
@@ -126,20 +99,27 @@ export default function CritterSitter() {
 
   const services = [
     {
-      icon: "🏠",
+      icon: "M3 11l9-8 9 8M5 9.5V21h14V9.5M10 21v-6h4v6",
       title: "Overnight Stays",
       desc: "Your dog stays with me or I stay at your place. Same routine, less stress.",
     },
     {
-      icon: "☀️",
+      icon: "M12 8a4 4 0 100 8 4 4 0 000-8zM12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4",
       title: "Day Care",
       desc: "Drop off for the day. Play, rest, and company while you're at work or out.",
     },
     {
-      icon: "🚶",
+      icon: "M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11zM12 7.5a2.5 2.5 0 100 5 2.5 2.5 0 000-5z",
       title: "Walks",
       desc: "Regular walks every 2 hrs so your dog gets exercise and bathroom breaks on schedule.",
     },
+  ];
+
+  const rates = [
+    { service: "Overnight stays", price: "$50–80/night" },
+    { service: "Day care", price: "$35–50/day" },
+    { service: "Dog taxi / transport", price: "$25–40/trip" },
+    { service: "House and Dog sitting", price: "$100/night" },
   ];
 
   const faqs = [
@@ -164,6 +144,34 @@ export default function CritterSitter() {
       a: "Pick-up and drop-off for vet, groomer, daycare, etc.",
     },
   ];
+
+  const featured = testimonials[0];
+
+  const serviceCards = (
+    <div className="grid gap-6 md:grid-cols-3">
+      {services.map((service) => (
+        <div
+          key={service.title}
+          className="rounded-xl border border-stone-200 bg-white p-6 shadow-sm transition-all hover:border-fuchsia-200 hover:shadow-md"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth={1.75}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            className="mb-4 h-8 w-8 text-fuchsia-700"
+            aria-hidden="true"
+          >
+            <path d={service.icon} />
+          </svg>
+          <h3 className="text-lg font-bold text-stone-900">{service.title}</h3>
+          <p className="mt-2 text-sm leading-relaxed text-stone-600">{service.desc}</p>
+        </div>
+      ))}
+    </div>
+  );
 
   return (
     <main className="flex min-h-screen flex-col bg-white text-stone-900">
@@ -230,7 +238,7 @@ export default function CritterSitter() {
         {/* Home */}
         {activeSection === "home" && (
           <section ref={sectionRef} className="flex flex-1 flex-col overflow-y-auto">
-            <div className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-6 px-4 py-6 sm:gap-8 sm:py-8 md:flex-row md:items-start md:gap-16 md:px-6 md:py-16">
+            <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-4 py-6 sm:gap-8 sm:py-8 md:flex-row md:items-start md:gap-16 md:px-6 md:py-16">
               <div className="flex-1 min-w-0">
                 <h1 className="text-3xl font-bold uppercase leading-tight tracking-tight text-stone-900 sm:text-4xl md:text-5xl lg:text-6xl">
                   <span className="block">Your Dog&apos;s</span>
@@ -245,37 +253,16 @@ export default function CritterSitter() {
                   <button
                     type="button"
                     onClick={() => goToSection("contact")}
-                    className="inline-block rounded-lg bg-gradient-to-r from-fuchsia-500 to-fuchsia-600 px-6 py-3 text-sm font-bold text-white shadow-md transition-all hover:from-fuchsia-600 hover:to-fuchsia-700"
+                    className="inline-block rounded-lg border-2 border-fuchsia-700 bg-fuchsia-700 px-6 py-3 text-sm font-bold text-white transition-colors hover:border-fuchsia-800 hover:bg-fuchsia-800"
                   >
-                    Book
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => goToSection("services")}
-                    className="inline-block rounded-lg border-2 border-stone-300 bg-white px-5 py-2.5 text-sm font-semibold text-stone-800 transition-all hover:border-fuchsia-300 hover:bg-fuchsia-50 hover:text-fuchsia-700"
-                  >
-                    Services
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => goToSection("servicearea")}
-                    className="inline-block rounded-lg border-2 border-stone-300 bg-white px-5 py-2.5 text-sm font-semibold text-stone-800 transition-all hover:border-fuchsia-300 hover:bg-fuchsia-50 hover:text-fuchsia-700"
-                  >
-                    Service area
+                    Book a stay
                   </button>
                   <button
                     type="button"
                     onClick={() => goToSection("rates")}
-                    className="inline-block rounded-lg border-2 border-stone-300 bg-white px-5 py-2.5 text-sm font-semibold text-stone-800 transition-all hover:border-fuchsia-300 hover:bg-fuchsia-50 hover:text-fuchsia-700"
+                    className="inline-block rounded-lg border-2 border-stone-300 bg-white px-6 py-3 text-sm font-semibold text-stone-800 transition-colors hover:border-fuchsia-300 hover:bg-fuchsia-50 hover:text-fuchsia-700"
                   >
-                    Rates
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => goToSection("faq")}
-                    className="inline-block rounded-lg border-2 border-stone-300 bg-white px-5 py-2.5 text-sm font-semibold text-stone-800 transition-all hover:border-fuchsia-300 hover:bg-fuchsia-50 hover:text-fuchsia-700"
-                  >
-                    FAQ
+                    See rates
                   </button>
                 </div>
               </div>
@@ -287,6 +274,23 @@ export default function CritterSitter() {
                   className="object-cover"
                   sizes="(max-width: 640px) 280px, (max-width: 768px) 384px, 448px"
                 />
+              </div>
+            </div>
+            <div className="grow border-t border-stone-200 bg-stone-50">
+              <div className="mx-auto w-full max-w-6xl px-4 py-10 md:px-6 md:py-14">
+                <h2 className="mb-6 text-2xl font-bold uppercase tracking-tight text-stone-900">What I offer</h2>
+                {serviceCards}
+                <figure className="mx-auto mt-10 max-w-2xl text-center">
+                  <div className="text-amber-400" role="img" aria-label={`${featured.rating} out of 5 stars`}>
+                    {"★".repeat(featured.rating)}
+                  </div>
+                  <blockquote className="mt-3 text-base italic leading-relaxed text-stone-700">
+                    &quot;{featured.text}&quot;
+                  </blockquote>
+                  <figcaption className="mt-3 text-sm text-stone-600">
+                    <span className="font-semibold text-stone-900">{featured.name}</span> · {featured.dog}
+                  </figcaption>
+                </figure>
               </div>
             </div>
             <NextSectionButton current="home" onNext={goToSection} />
@@ -304,18 +308,7 @@ export default function CritterSitter() {
               <p className="mt-6 max-w-2xl text-base text-stone-600 md:text-lg">
                 Flexible options so your dog gets the personalized care that fits their needs and your schedule.
               </p>
-              <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-                {services.map((service, idx) => (
-                  <div
-                    key={idx}
-                    className="rounded-xl border border-stone-200 bg-white p-6 shadow-sm transition-all hover:border-fuchsia-200 hover:shadow-md"
-                  >
-                    <div className="mb-4 text-3xl">{service.icon}</div>
-                    <h3 className="text-lg font-bold text-stone-900">{service.title}</h3>
-                    <p className="mt-2 text-sm leading-relaxed text-stone-600">{service.desc}</p>
-                  </div>
-                ))}
-              </div>
+              <div className="mt-12">{serviceCards}</div>
             </div>
             <NextSectionButton current="services" onNext={goToSection} />
           </section>
@@ -354,20 +347,15 @@ export default function CritterSitter() {
               <p className="mt-6 max-w-2xl text-base text-stone-600 md:text-lg">
                 Pricing depends on your dog and length of stay. I&apos;ll give you a straightforward quote when you reach out. No hidden fees, no surprises.
               </p>
-              <div className="mt-12 grid gap-8 lg:grid-cols-2">
+              <div className="mt-12 grid items-start gap-8 md:grid-cols-2">
                 <div className="space-y-4">
-                  {[
-                    "Overnight stays: $50–80/night",
-                    "Day care: $35–50/day",
-                    "Dog taxi / transport: $25–40/trip",
-                    "House and Dog sitting: $100/night",
-                  ].map((item, idx) => (
+                  {rates.map((rate) => (
                     <div
-                      key={idx}
-                      className="flex items-center gap-3 rounded-lg border border-stone-200 bg-stone-50/50 p-4"
+                      key={rate.service}
+                      className="flex items-center justify-between gap-4 rounded-lg border border-stone-200 bg-stone-50/50 p-4"
                     >
-                      <span className="text-fuchsia-500">✓</span>
-                      <span className="text-stone-700">{item}</span>
+                      <span className="text-stone-700">{rate.service}</span>
+                      <span className="whitespace-nowrap font-bold text-stone-900">{rate.price}</span>
                     </div>
                   ))}
                 </div>
@@ -377,7 +365,7 @@ export default function CritterSitter() {
                   <div className="mt-2 text-lg text-stone-600">per day</div>
                   <button
                     onClick={() => goToSection("contact")}
-                    className="mt-6 inline-block rounded-lg bg-gradient-to-r from-fuchsia-500 to-fuchsia-600 px-8 py-3 text-sm font-bold text-white shadow-md transition-all hover:from-fuchsia-600 hover:to-fuchsia-700"
+                    className="mt-6 inline-block rounded-lg bg-fuchsia-700 px-8 py-3 text-sm font-bold text-white transition-colors hover:bg-fuchsia-800"
                   >
                     Get a personalized quote
                   </button>
@@ -479,15 +467,15 @@ export default function CritterSitter() {
         {activeSection === "contact" && (
           <section ref={sectionRef} className="flex flex-1 flex-col overflow-y-auto">
             <div className="mx-auto w-full max-w-6xl px-4 py-12 md:px-6 md:py-16">
-              <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-[280px_1fr_1fr] lg:gap-x-0 lg:gap-y-8">
-                <div className="flex justify-center lg:justify-start lg:items-center">
+              <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-[220px_1fr_1.2fr]">
+                <div className="flex justify-center">
                   <img
                     src="/ric-contact.png"
                     alt="Rick Johnson with dog"
-                    className="h-[320px] w-[240px] rounded-xl object-cover lg:h-[368px] lg:w-[276px]"
+                    className="aspect-[3/4] w-60 rounded-xl object-cover lg:w-full"
                   />
                 </div>
-                <div className="m-4 lg:m-0">
+                <div>
                   <h2 className="text-3xl font-bold uppercase tracking-tight text-stone-900 md:text-4xl">
                     Book a stay or ask a question
                   </h2>
@@ -509,11 +497,11 @@ export default function CritterSitter() {
                       </div>
                     </a>
                     <a
-                      href="tel:+8643573991"
+                      href="tel:+18643573991"
                       className="flex items-center gap-4 rounded-xl border border-stone-200 bg-white p-4 transition-all hover:border-fuchsia-300 hover:shadow-md"
                     >
                       <div className="rounded-full bg-fuchsia-100 p-3">
-                        <span className="text-xl">📞</span>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.75} strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 006 6L16 13l5 2v4a2 2 0 01-2 2A16 16 0 013 5a2 2 0 012-2z" /></svg>
                       </div>
                       <div>
                         <div className="font-semibold text-stone-900">Phone</div>
@@ -522,74 +510,87 @@ export default function CritterSitter() {
                     </a>
                   </div>
                 </div>
-                <div className="m-3 rounded-xl border border-stone-200 bg-stone-50/50 p-6 lg:-mr-8 lg:ml-20 lg:pl-8">
-                  <div className="mb-4 font-semibold text-stone-900">Send a message</div>
-                  <form onSubmit={handleContactSubmit} className="space-y-4">
-                    <div>
-                      <label htmlFor="contact-name" className="mb-1 block text-sm font-medium text-stone-700">
-                        Your name
-                      </label>
-                      <input
-                        id="contact-name"
-                        name="name"
-                        type="text"
-                        required
-                        className="w-full rounded-lg border border-stone-300 bg-white px-4 py-2.5 text-sm focus:border-fuchsia-500 focus:outline-none focus:ring-1 focus:ring-fuchsia-500"
-                        placeholder="John Smith"
-                      />
+                <div className="rounded-xl border border-stone-200 bg-stone-50/50 p-6">
+                  {contactSent ? (
+                    <div role="status">
+                      <p className="text-lg font-bold text-stone-900">Thanks! (Sample only)</p>
+                      <p className="mt-2 text-sm leading-relaxed text-stone-600">
+                        This is a sample site, so nothing was sent. On a real site, your message would go straight to
+                        the owner&apos;s inbox.
+                      </p>
+                      <button
+                        type="button"
+                        onClick={() => setContactSent(false)}
+                        className="mt-5 rounded-lg bg-fuchsia-700 px-5 py-2.5 text-sm font-bold text-white transition-colors hover:bg-fuchsia-800"
+                      >
+                        Try again
+                      </button>
                     </div>
-                    <div>
-                      <label htmlFor="contact-email" className="mb-1 block text-sm font-medium text-stone-700">
-                        Email
-                      </label>
-                      <input
-                        id="contact-email"
-                        name="email"
-                        type="email"
-                        required
-                        className="w-full rounded-lg border border-stone-300 bg-white px-4 py-2.5 text-sm focus:border-fuchsia-500 focus:outline-none focus:ring-1 focus:ring-fuchsia-500"
-                        placeholder="john@example.com"
-                      />
-                    </div>
-                    <div>
-                      <label htmlFor="contact-dog" className="mb-1 block text-sm font-medium text-stone-700">
-                        Dog&apos;s name & breed
-                      </label>
-                      <input
-                        id="contact-dog"
-                        name="dogInfo"
-                        type="text"
-                        className="w-full rounded-lg border border-stone-300 bg-white px-4 py-2.5 text-sm focus:border-fuchsia-500 focus:outline-none focus:ring-1 focus:ring-fuchsia-500"
-                        placeholder="Max, Golden Retriever"
-                      />
-                    </div>
-                    <div>
-                      <label htmlFor="contact-message" className="mb-1 block text-sm font-medium text-stone-700">
-                        Message
-                      </label>
-                      <textarea
-                        id="contact-message"
-                        name="message"
-                        rows={4}
-                        required
-                        className="w-full rounded-lg border border-stone-300 bg-white px-4 py-2.5 text-sm focus:border-fuchsia-500 focus:outline-none focus:ring-1 focus:ring-fuchsia-500"
-                        placeholder="Tell me about your dog and what you need..."
-                      />
-                    </div>
-                    {contactStatus === "success" && (
-                      <p className="text-sm font-medium text-green-600">Message sent! I&apos;ll get back to you soon.</p>
-                    )}
-                    {contactStatus === "error" && contactError && (
-                      <p className="text-sm font-medium text-red-600">{contactError}</p>
-                    )}
-                    <button
-                      type="submit"
-                      disabled={contactStatus === "loading"}
-                      className="w-full rounded-lg bg-gradient-to-r from-fuchsia-500 to-fuchsia-600 py-3.5 text-sm font-bold text-white shadow-md transition-all hover:from-fuchsia-600 hover:to-fuchsia-700 disabled:opacity-70 disabled:cursor-not-allowed"
-                    >
-                      {contactStatus === "loading" ? "Sending…" : "Send message"}
-                    </button>
-                  </form>
+                  ) : (
+                    <>
+                      <div className="mb-4 font-semibold text-stone-900">Send a message</div>
+                      <form onSubmit={handleContactSubmit} className="space-y-4">
+                        <div>
+                          <label htmlFor="contact-name" className="mb-1 block text-sm font-medium text-stone-700">
+                            Your name
+                          </label>
+                          <input
+                            id="contact-name"
+                            name="name"
+                            type="text"
+                            required
+                            className="w-full rounded-lg border border-stone-300 bg-white px-4 py-2.5 text-sm focus:border-fuchsia-500 focus:outline-none focus:ring-1 focus:ring-fuchsia-500"
+                            placeholder="John Smith"
+                          />
+                        </div>
+                        <div>
+                          <label htmlFor="contact-email" className="mb-1 block text-sm font-medium text-stone-700">
+                            Email
+                          </label>
+                          <input
+                            id="contact-email"
+                            name="email"
+                            type="email"
+                            required
+                            className="w-full rounded-lg border border-stone-300 bg-white px-4 py-2.5 text-sm focus:border-fuchsia-500 focus:outline-none focus:ring-1 focus:ring-fuchsia-500"
+                            placeholder="john@example.com"
+                          />
+                        </div>
+                        <div>
+                          <label htmlFor="contact-dog" className="mb-1 block text-sm font-medium text-stone-700">
+                            Dog&apos;s name & breed
+                          </label>
+                          <input
+                            id="contact-dog"
+                            name="dogInfo"
+                            type="text"
+                            className="w-full rounded-lg border border-stone-300 bg-white px-4 py-2.5 text-sm focus:border-fuchsia-500 focus:outline-none focus:ring-1 focus:ring-fuchsia-500"
+                            placeholder="Max, Golden Retriever"
+                          />
+                        </div>
+                        <div>
+                          <label htmlFor="contact-message" className="mb-1 block text-sm font-medium text-stone-700">
+                            Message
+                          </label>
+                          <textarea
+                            id="contact-message"
+                            name="message"
+                            rows={4}
+                            required
+                            className="w-full rounded-lg border border-stone-300 bg-white px-4 py-2.5 text-sm focus:border-fuchsia-500 focus:outline-none focus:ring-1 focus:ring-fuchsia-500"
+                            placeholder="Tell me about your dog and what you need..."
+                          />
+                        </div>
+                        <button
+                          type="submit"
+                          className="w-full rounded-lg bg-fuchsia-700 py-3.5 text-sm font-bold text-white transition-colors hover:bg-fuchsia-800"
+                        >
+                          Send message
+                        </button>
+                        <p className="text-center text-xs text-stone-500">Sample site: this form doesn&apos;t send anything.</p>
+                      </form>
+                    </>
+                  )}
                 </div>
               </div>
             </div>

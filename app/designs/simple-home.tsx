@@ -116,38 +116,56 @@ export default function Theme1Home() {
                 Small-business websites, built with care
               </div>
 
-              <div className="mt-10 flex items-center justify-between gap-4">
-                <h1 className="text-3xl font-semibold leading-tight tracking-tight md:text-5xl">
-                  Professional Modern Websites
-                </h1>
-                <Link
-                  href="/websites"
-                  className="hidden lg:inline-flex flex-shrink-0 items-center gap-2 rounded-full bg-blue-600 px-6 py-3 text-base font-semibold text-white shadow-sm transition-all duration-200 hover:bg-blue-700 hover:scale-105 hover:shadow-md mr-24"
-                >
-                  View Live Websites ↗
-                </Link>
+              {/* Left: headline, subtitle, quote CTA. Right (desktop only): stacked buttons centered against the whole left column */}
+              <div className="mt-10 flex items-center justify-between gap-8">
+                <div className="min-w-0">
+                  <h1 className="text-3xl font-semibold leading-tight tracking-tight md:text-5xl">
+                    Professional Modern Websites
+                  </h1>
+
+                  <p className="mt-4 text-base leading-relaxed text-slate-600 md:text-lg">
+                    Fast, clean, mobile-first sites for real people and real businesses.
+                  </p>
+
+                  <div className="mt-7 flex flex-wrap gap-3">
+                    <a
+                      className="inline-flex items-center justify-center rounded-full bg-slate-900 px-5 py-3 text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:bg-slate-800 hover:scale-105 hover:shadow-lg hover:-translate-y-0.5"
+                      href="#contact"
+                    >
+                      Get a quote
+                    </a>
+                    <Link
+                      href="/websites"
+                      className="lg:hidden inline-flex items-center gap-2 rounded-full bg-blue-600 px-5 py-3 text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:bg-blue-700 hover:scale-105 hover:shadow-md"
+                    >
+                      View Live Websites ↗
+                    </Link>
+                    <Link
+                      href="/samples"
+                      className="lg:hidden inline-flex items-center gap-2 rounded-full bg-blue-600 px-5 py-3 text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:bg-blue-700 hover:scale-105 hover:shadow-md"
+                    >
+                      View Samples →
+                    </Link>
+                  </div>
+                </div>
+
+                <div className="hidden lg:flex flex-shrink-0 flex-col items-stretch gap-3">
+                  <Link
+                    href="/websites"
+                    className="inline-flex items-center justify-center gap-2 rounded-full bg-blue-600 px-6 py-3 text-base font-semibold text-white shadow-sm transition-all duration-200 hover:bg-blue-700 hover:scale-105 hover:shadow-md"
+                  >
+                    View Live Websites ↗
+                  </Link>
+                  <Link
+                    href="/samples"
+                    className="inline-flex items-center justify-center gap-2 rounded-full bg-blue-600 px-6 py-3 text-base font-semibold text-white shadow-sm transition-all duration-200 hover:bg-blue-700 hover:scale-105 hover:shadow-md"
+                  >
+                    View Samples →
+                  </Link>
+                </div>
               </div>
 
-              <p className="mt-4 text-base leading-relaxed text-slate-600 md:text-lg">
-                Fast, clean, mobile-first sites for real people and real businesses.
-              </p>
-
-              <div className="mt-7 flex flex-wrap gap-3">
-                <a
-                  className="inline-flex items-center justify-center rounded-full bg-slate-900 px-5 py-3 text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:bg-slate-800 hover:scale-105 hover:shadow-lg hover:-translate-y-0.5"
-                  href="#contact"
-                >
-                  Get a quote
-                </a>
-                <Link
-                  href="/websites"
-                  className="lg:hidden inline-flex items-center gap-2 rounded-full bg-blue-600 px-5 py-3 text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:bg-blue-700 hover:scale-105 hover:shadow-md"
-                >
-                  View Live Websites ↗
-                </Link>
-              </div>
-
-              <div className="mt-8 grid grid-cols-3 gap-4 text-sm">
+              <div className="mt-8 grid grid-cols-1 gap-3.5 min-[901px]:grid-cols-3 text-sm">
                 <div className="rounded-3xl border border-slate-200 bg-slate-50 p-6 transition-all duration-200 hover:-translate-y-1 hover:scale-105 hover:border-slate-300 hover:shadow-lg">
                   <div className="flex items-center gap-2">
                     <span className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-lg bg-indigo-100 text-indigo-600" aria-hidden>
@@ -217,7 +235,7 @@ export default function Theme1Home() {
         <FadeInSection>
         <div className="rounded-3xl border border-slate-200 bg-white p-8 shadow-sm md:p-12">
           <h2 className="text-center text-2xl font-semibold tracking-tight md:text-3xl">Modern Features</h2>
-          <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-3">
+          <div className="mt-6 grid grid-cols-1 gap-3.5 min-[901px]:grid-cols-3">
             {[
               {
                 title: "Smart FAQ",
@@ -332,7 +350,7 @@ export default function Theme1Home() {
             </span>
             One simple monthly price
           </h2>
-          <div className="mt-6 grid gap-4 md:grid-cols-3">
+          <div className="mt-6 grid grid-cols-1 gap-3.5 min-[901px]:grid-cols-3">
             <div className="rounded-3xl border border-slate-200 bg-slate-50 p-6 transition-all duration-200 hover:scale-105 hover:shadow-lg hover:-translate-y-1 hover:border-slate-300">
               <div className="flex items-center gap-2">
                 <span className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-lg bg-slate-200 text-slate-600" aria-hidden>
@@ -392,7 +410,7 @@ export default function Theme1Home() {
             </span>
             FAQ
           </h2>
-          <div className="mt-6 grid gap-4 md:grid-cols-2">
+          <div className="mt-6 grid grid-cols-1 gap-3.5 min-[901px]:grid-cols-3">
             {[
               {
                 q: "How fast can we launch?",
@@ -422,7 +440,7 @@ export default function Theme1Home() {
       <section id="contact" className="mx-auto max-w-6xl px-4 py-14 md:py-20 scroll-mt-32">
         <FadeInSection>
         <div className="overflow-hidden rounded-3xl border border-slate-200 bg-slate-900 text-white shadow-sm">
-          <div className="grid items-stretch gap-y-10 gap-x-12 p-8 md:grid-cols-[0.6fr_1.2fr_1fr] md:p-12">
+          <div className="grid grid-cols-1 gap-3.5 min-[901px]:grid-cols-3 items-stretch p-8 md:p-12">
             <div>
               <h2 className="text-2xl font-semibold tracking-tight md:text-3xl">Ready to launch?</h2>
               <p className="mt-3 text-white/80">

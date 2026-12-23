@@ -1,5 +1,31 @@
+"use client";
+
+import dynamic from "next/dynamic";
 import Image from "next/image";
 import ContractorAskAI from "../components/ContractorAskAI";
+
+const ServiceAreaMap = dynamic(() => import("../components/ServiceAreaMap"), { ssr: false });
+
+const ASHEVILLE: [number, number] = [35.5951, -82.5515];
+const SERVICE_RADIUS_METERS = 40234; // 25 miles
+
+const SERVICES = [
+  {
+    title: "Drains & sewer",
+    desc: "Clogs, cleanouts, camera inspections.",
+    icon: "M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z",
+  },
+  {
+    title: "Water heaters",
+    desc: "Install, repair, tank & tankless.",
+    icon: "M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z",
+  },
+  {
+    title: "Repairs and Installations",
+    desc: "Leaks, pipes, fixtures, toilets.",
+    icon: "M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z",
+  },
+];
 
 export default function Theme2Home() {
   return (
@@ -26,21 +52,21 @@ export default function Theme2Home() {
             </div>
           </div>
           <nav className="hidden items-center gap-6 text-sm text-white/90 md:flex md:gap-8">
+            <a className="transition-opacity hover:text-white" href="#services">
+              What we do
+            </a>
             <a className="transition-opacity hover:text-white" href="#ask-ai">
               Smart FAQ
             </a>
             <a className="transition-opacity hover:text-white" href="#service-area">
               Service area
             </a>
-            <a className="transition-opacity hover:text-white" href="#services">
-              What we do
-            </a>
             <a className="transition-opacity hover:text-white" href="#contact">
               Contact
             </a>
           </nav>
           <a
-            className="flex-shrink-0 rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-slate-900 transition-all hover:bg-slate-100"
+            className="flex-shrink-0 rounded-full bg-amber-400 px-5 py-2.5 text-sm font-semibold text-slate-900 transition-all hover:bg-amber-300"
             href="tel:+15551234567"
           >
             Call
@@ -70,7 +96,7 @@ export default function Theme2Home() {
 
         {/* Hero content — centered, max-width, backdrop blur behind text */}
         <div className="relative z-10 mx-auto max-w-[1150px] px-4 py-20 text-center md:py-28 lg:py-32">
-          <div className="mx-auto max-w-2xl rounded-2xl bg-[#0b1220] px-6 py-8 md:px-10 md:py-10">
+          <div className="mx-auto max-w-2xl rounded-2xl bg-[#0b1220]/75 px-6 py-8 backdrop-blur-sm md:px-10 md:py-10">
             <p className="text-xs font-medium uppercase tracking-[0.2em] text-white/90 md:text-sm">
               Licensed &amp; insured · Asheville &amp; surrounding areas
             </p>
@@ -83,7 +109,7 @@ export default function Theme2Home() {
             </p>
             <div className="mt-10 flex flex-col items-center gap-4 sm:flex-row sm:justify-center sm:gap-4">
               <a
-                className="inline-flex w-full items-center justify-center rounded-full bg-white px-6 py-3.5 text-sm font-semibold text-slate-900 shadow-lg transition-all hover:bg-slate-100 hover:shadow-xl sm:w-auto"
+                className="inline-flex w-full items-center justify-center rounded-full bg-amber-400 px-6 py-3.5 text-sm font-semibold text-slate-900 shadow-lg transition-all hover:bg-amber-300 hover:shadow-xl sm:w-auto"
                 href="tel:+15551234567"
               >
                 Call now
@@ -94,13 +120,13 @@ export default function Theme2Home() {
               >
                 Request service
               </a>
-              <a
-                className="rounded-full border border-amber-400/50 bg-amber-400/10 px-4 py-2 text-xs font-medium text-amber-300 transition-colors hover:bg-amber-400/20 hover:text-amber-200"
-                href="tel:+15551234567"
-              >
-                Emergency?
-              </a>
             </div>
+            <a
+              className="mt-6 inline-block text-sm font-medium text-amber-300 underline underline-offset-4 transition-colors hover:text-amber-200"
+              href="tel:+15551234567"
+            >
+              24/7 emergency? Call (555) 123-4567
+            </a>
           </div>
         </div>
       </section>
@@ -110,81 +136,46 @@ export default function Theme2Home() {
         className="border-b border-white/10 px-4 py-6 md:py-8"
         aria-label="Credentials"
       >
-        <div className="mx-auto flex max-w-4xl flex-wrap justify-center gap-x-8 gap-y-4 text-base font-semibold text-white md:flex-nowrap md:justify-center md:gap-x-14 md:gap-y-0 md:text-lg">
-          <span>Licensed</span>
-          <span className="text-white/60" aria-hidden>·</span>
-          <span>Insured</span>
-          <span className="text-white/60" aria-hidden>·</span>
-          <span>Fast response</span>
-        </div>
-      </section>
-
-      {/* Ask AI — questions about business, prices, installation */}
-      <section id="ask-ai" className="mx-auto max-w-3xl px-4 py-10 md:py-14 scroll-mt-40">
-        <h2 className="mb-6 text-center text-2xl font-semibold tracking-tight text-white md:text-3xl">
-          Smart FAQ
-        </h2>
-        <ContractorAskAI />
-      </section>
-
-      {/* Service area map — Asheville radius, locked to clicks */}
-      <section id="service-area" className="mx-auto max-w-4xl px-4 pb-14 md:pb-20 scroll-mt-48" aria-label="Service area">
-        <h2 className="mb-4 text-center text-lg font-semibold tracking-tight text-white/90 md:text-xl">
-          Service area
-        </h2>
-        <p className="mx-auto mb-6 max-w-xl text-center text-sm text-white/70">
-          We serve Asheville and surrounding communities within a 25-mile radius.
-        </p>
-        <div className="relative overflow-hidden rounded-xl border border-white/10 bg-white/5">
-          <div className="relative aspect-[16/10] w-full md:aspect-[2/1]">
-            <iframe
-              title="Asheville service area map"
-              src="https://www.openstreetmap.org/export/embed.html?bbox=-82.75%2C35.45%2C-82.35%2C35.75&layer=mapnik&marker=35.5951%2C-82.5515"
-              className="absolute inset-0 h-full w-full border-0"
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-              style={{ pointerEvents: "none" }}
-            />
-            {/* Radius overlay — true circle (height-based + aspect-square) */}
-            <div
-              className="pointer-events-none absolute left-1/2 top-1/2 z-10 h-[70%] w-auto -translate-x-1/2 -translate-y-1/2 rounded-full border-[3px] border-blue-500/90 bg-blue-500/15 aspect-square"
-              aria-hidden
-            />
-          </div>
+        <div className="mx-auto flex max-w-4xl flex-col items-center gap-3 text-base font-semibold text-white md:flex-row md:justify-center md:gap-14 md:text-lg">
+          {["Upfront pricing", "Same-day service", "Licensed & insured"].map((item) => (
+            <span key={item}>
+              <span className="text-amber-400" aria-hidden>✓</span> {item}
+            </span>
+          ))}
         </div>
       </section>
 
       {/* Services */}
       <section
         id="services"
-        className="relative overflow-hidden py-10 md:py-16 scroll-mt-40"
-        style={{
-          backgroundImage: "url('/plumbing-background.png')",
-          backgroundSize: "cover",
-          backgroundPosition: "center",
-          backgroundRepeat: "no-repeat",
-          backgroundAttachment: "fixed",
-        }}
+        className="bg-[#0b1220] py-10 md:py-16 scroll-mt-36"
       >
-        <div className="absolute inset-0 bg-[#0b1220]/85" />
-        <div className="relative z-10 mx-auto max-w-6xl px-4">
+        <div className="mx-auto max-w-6xl px-4">
           <h2 className="text-center text-2xl font-semibold tracking-tight md:text-3xl">
             What we do
           </h2>
           <p className="mx-auto mt-2 max-w-xl text-center text-sm opacity-80">
             Residential and light commercial plumbing across Asheville and the area.
           </p>
-          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {[
-              { title: "Drains & sewer", desc: "Clogs, cleanouts, camera inspections." },
-              { title: "Water heaters", desc: "Install, repair, tank & tankless." },
-              { title: "Repairs and Installations", desc: "Leaks, pipes, fixtures, toilets." },
-            ].map((s) => (
+          <div className="mt-10 grid gap-5 md:grid-cols-3">
+            {SERVICES.map((s) => (
               <div
                 key={s.title}
-                className="rounded-xl border border-white/25 bg-[#0b1220]/95 p-5 backdrop-blur-md"
+                className="rounded-xl border border-white/15 bg-[#151f33] p-7"
               >
-                <h3 className="font-semibold text-white">{s.title}</h3>
+                <svg
+                  className="mb-4 h-7 w-7 text-amber-400"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth={2}
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden
+                >
+                  <path d={s.icon} />
+                </svg>
+                <h3 className="text-lg font-semibold text-white">{s.title}</h3>
                 <p className="mt-1 text-sm text-white/90">{s.desc}</p>
               </div>
             ))}
@@ -192,19 +183,52 @@ export default function Theme2Home() {
         </div>
       </section>
 
+      {/* Ask AI — questions about business, prices, installation */}
+      <section id="ask-ai" className="mx-auto max-w-3xl px-4 py-10 md:py-14 scroll-mt-36">
+        <h2 className="mb-6 text-center text-2xl font-semibold tracking-tight text-white md:text-3xl">
+          Smart FAQ
+        </h2>
+        <ContractorAskAI />
+      </section>
+
+      {/* Service area map — true 25-mile radius around Asheville */}
+      <section
+        id="service-area"
+        className="border-y border-white/10 bg-white/[0.03] py-10 md:py-14 scroll-mt-36"
+        aria-label="Service area"
+      >
+        <div className="mx-auto max-w-4xl px-4">
+          <h2 className="mb-4 text-center text-2xl font-semibold tracking-tight text-white md:text-3xl">
+            Service area
+          </h2>
+          <p className="mx-auto mb-6 max-w-xl text-center text-sm text-white/70">
+            We serve Asheville and surrounding communities within a 25-mile radius.
+          </p>
+          {/* isolate keeps Leaflet's high z-indexes below the sticky header */}
+          <div className="isolate h-[400px] overflow-hidden rounded-xl border border-white/10 bg-white/5 md:h-[450px]">
+            <ServiceAreaMap
+              center={ASHEVILLE}
+              radiusMeters={SERVICE_RADIUS_METERS}
+              color="#3b82f6"
+              fitCircle
+            />
+          </div>
+        </div>
+      </section>
+
       {/* CTA */}
-      <section id="contact" className="mx-auto max-w-4xl px-4 py-14 md:py-20">
+      <section id="contact" className="mx-auto max-w-4xl px-4 py-14 md:py-20 scroll-mt-36">
         <div className="rounded-2xl border border-white/10 bg-white/5 px-6 py-12 text-center md:px-12 md:py-16">
           <h2 className="text-2xl font-semibold tracking-tight md:text-3xl">
             Schedule a job or get a quote
           </h2>
           <p className="mx-auto mt-3 max-w-md text-sm opacity-90">
-            Call, text, or use the form below. We&apos;ll get back quickly with availability and
+            Call, text or email us. We&apos;ll get back quickly with availability and
             a straightforward estimate.
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-4">
             <a
-              className="inline-flex items-center justify-center rounded-full bg-white px-6 py-3 text-sm font-semibold text-slate-900 hover:bg-slate-100"
+              className="inline-flex items-center justify-center rounded-full bg-amber-400 px-6 py-3 text-sm font-semibold text-slate-900 hover:bg-amber-300"
               href="tel:+15551234567"
             >
               (555) 123-4567

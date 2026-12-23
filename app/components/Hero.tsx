@@ -17,7 +17,7 @@ type HeroProps = {
 export default function Hero({ headlineTop, headlineAccent, subtext, cta, image }: HeroProps) {
   return (
     <section className="bg-[#2f3a46] py-14 md:py-20" id="home">
-      <div className="mx-auto flex w-full max-w-7xl flex-col items-stretch gap-10 px-4 md:flex-row md:items-center md:gap-0 md:px-6">
+      <div className="mx-auto flex w-full max-w-6xl flex-col items-stretch gap-10 px-4 md:flex-row md:items-center md:gap-0 md:px-6">
         <div className="flex flex-col justify-center md:mr-10 md:min-w-0 md:flex-1">
           <h1 className="font-serif text-5xl leading-tight text-white md:text-6xl">
             {headlineTop}
@@ -26,7 +26,7 @@ export default function Hero({ headlineTop, headlineAccent, subtext, cta, image 
           <p className="mt-6 max-w-md text-sm leading-relaxed text-slate-200 md:text-base">{subtext}</p>
           <Link
             href={cta.href}
-            className="mt-8 inline-flex rounded-full bg-[#e56a2e] px-7 py-3 text-xs font-bold uppercase tracking-[0.05em] text-white transition-colors hover:bg-[#cd5620]"
+            className="mt-8 inline-flex w-fit rounded-full bg-[#c2501a] px-7 py-3 text-sm font-bold uppercase tracking-[0.05em] text-white transition-colors hover:bg-[#a84314]"
           >
             {cta.label}
           </Link>

@@ -49,7 +49,7 @@ export default function Theme3Home() {
               height={64}
               className="max-h-16 object-contain opacity-90"
             />
-            <span className="text-lg font-semibold text-stone-900">Pamela McCarthy Catering</span>
+            <span className="hidden text-lg font-semibold text-stone-900 sm:inline">Pamela McCarthy Catering</span>
           </div>
           <nav className="hidden items-center gap-6 text-sm font-medium text-stone-700 md:flex">
             <a className="transition-colors hover:text-amber-700" href="#gallery">
@@ -63,27 +63,30 @@ export default function Theme3Home() {
             </a>
           </nav>
           <a
-            className="rounded-full bg-amber-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-amber-700"
+            className="rounded-full bg-amber-700 px-5 py-2.5 text-sm font-semibold text-white hover:bg-amber-800"
             href="#contact"
           >
-            Contact
+            Get a quote
           </a>
         </div>
       </header>
 
       {/* Hero */}
-      <section className="mx-auto max-w-6xl px-4 pt-12 pb-10 md:pt-20 md:pb-14">
+      <section className="mx-auto max-w-6xl px-4 py-10 md:py-14">
         <FadeInSection>
-        <div className="flex flex-col items-center gap-6 md:flex-row md:items-start">
-          <Image
-            src="/pam-mccarthy-headshot.png"
-            alt="Pamela McCarthy"
-            width={160}
-            height={160}
-            className="h-32 w-32 rounded-full object-cover ring-4 ring-amber-200 md:h-40 md:w-40"
-          />
-          <div className="flex-1 text-center md:text-left">
-            <h1 className="text-4xl font-bold tracking-tight text-stone-900 md:text-5xl lg:text-6xl">
+        <div className="grid items-center gap-8 md:grid-cols-2 md:gap-12">
+          <div className="text-center md:text-left">
+            <div className="mb-5 flex items-center justify-center gap-3 md:justify-start">
+              <Image
+                src="/pam-mccarthy-headshot.png"
+                alt="Pamela McCarthy"
+                width={112}
+                height={112}
+                className="h-14 w-14 rounded-full object-cover ring-2 ring-amber-200"
+              />
+              <span className="text-lg font-medium text-stone-700">Hi, I&apos;m Pamela</span>
+            </div>
+            <h1 className="font-serif text-4xl font-bold tracking-tight text-stone-900 md:text-5xl lg:text-6xl">
               Weddings, Parties & Events
             </h1>
             <p className="mt-4 text-lg leading-relaxed text-stone-700 md:text-xl">
@@ -91,7 +94,7 @@ export default function Theme3Home() {
             </p>
             <div className="mt-6 flex flex-wrap justify-center gap-3 md:justify-start">
               <a
-                className="rounded-full bg-amber-600 px-6 py-3 text-sm font-semibold text-white hover:bg-amber-700"
+                className="rounded-full bg-amber-700 px-6 py-3 text-sm font-semibold text-white hover:bg-amber-800"
                 href="#contact"
               >
                 Book your event
@@ -104,20 +107,28 @@ export default function Theme3Home() {
               </a>
             </div>
           </div>
+          <Image
+            src="/theme3-photo-3.png"
+            alt="Catered buffet table with shrimp cocktail, sliced beef and fresh flowers"
+            width={768}
+            height={1024}
+            loading="eager"
+            className="aspect-[4/3] w-full rounded-3xl object-cover object-[50%_65%] shadow-lg"
+          />
         </div>
         </FadeInSection>
       </section>
 
       {/* Gallery */}
-      <section id="gallery" className="mx-auto max-w-6xl px-4 py-14 md:py-20 scroll-mt-28">
+      <section id="gallery" className="mx-auto max-w-6xl px-4 py-10 md:py-14 scroll-mt-36">
         <FadeInSection>
-        <h2 className="text-center text-3xl font-bold tracking-tight text-stone-900 md:text-4xl">
+        <h2 className="font-serif text-center text-3xl font-bold tracking-tight text-stone-900 md:text-4xl">
           Our Work
         </h2>
         <p className="mx-auto mt-3 max-w-xl text-center text-stone-600">
           A glimpse into the beautiful events we&apos;ve catered.
         </p>
-        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-10 grid gap-6 md:grid-cols-3">
           <div className="aspect-[3/4] overflow-hidden rounded-2xl border border-stone-200 bg-stone-100">
             <Image
               src="/theme3-photo-1-new.png"
@@ -133,7 +144,7 @@ export default function Theme3Home() {
               alt="Catering photo 2"
               width={900}
               height={1200}
-              className="h-full w-full object-cover"
+              className="h-full w-full scale-[1.03] object-cover"
             />
           </div>
           <div className="aspect-[3/4] overflow-hidden rounded-2xl border border-stone-200 bg-stone-100">
@@ -150,10 +161,10 @@ export default function Theme3Home() {
       </section>
 
       {/* What we offer */}
-      <section id="events" className="mx-auto max-w-6xl px-4 py-14 md:py-20 scroll-mt-28">
+      <section id="events" className="mx-auto max-w-6xl px-4 py-10 md:py-14 scroll-mt-36">
         <FadeInSection>
         <div className="text-center">
-          <h2 className="text-3xl font-bold tracking-tight text-stone-900 md:text-4xl">
+          <h2 className="font-serif text-3xl font-bold tracking-tight text-stone-900 md:text-4xl">
             What We Offer
           </h2>
           <p className="mx-auto mt-3 max-w-xl text-lg text-stone-600">
@@ -164,31 +175,24 @@ export default function Theme3Home() {
         <div className="mt-12 grid gap-6 md:grid-cols-3">
           {[
             {
-              icon: "💒",
               title: "Weddings",
               desc: "Elegant menus and flawless execution for your special day. From intimate ceremonies to grand receptions.",
             },
             {
-              icon: "🎉",
               title: "Corporate Events",
               desc: "Professional catering for meetings, conferences, and company celebrations. Impress your guests.",
             },
             {
-              icon: "🎂",
               title: "Private Parties",
               desc: "Custom menus for birthdays, anniversaries, and special gatherings. We make it memorable.",
             },
           ].map((service, idx) => (
             <div
               key={idx}
-              className="group relative overflow-hidden rounded-2xl border-2 border-stone-200 bg-white p-8 shadow-lg transition-all duration-300 hover:-translate-y-2 hover:border-amber-300 hover:shadow-xl"
+              className="rounded-2xl border border-stone-200 border-t-4 border-t-amber-600 bg-white p-8 shadow-lg transition-all duration-300 hover:-translate-y-2 hover:shadow-xl"
             >
-              <div className="absolute -right-4 -top-4 h-24 w-24 rounded-full bg-gradient-to-br from-blue-500 to-blue-600 opacity-0 blur-xl transition-opacity duration-300 group-hover:opacity-20" />
-              <div className="relative">
-                <div className="mb-4 text-5xl">{service.icon}</div>
-                <h3 className="mb-3 text-xl font-bold text-stone-900">{service.title}</h3>
-                <p className="leading-relaxed text-stone-600">{service.desc}</p>
-              </div>
+              <h3 className="mb-3 text-xl font-bold text-stone-900">{service.title}</h3>
+              <p className="leading-relaxed text-stone-600">{service.desc}</p>
             </div>
           ))}
         </div>
@@ -196,10 +200,10 @@ export default function Theme3Home() {
       </section>
 
       {/* Contact */}
-      <section id="contact" className="mx-auto max-w-4xl px-4 py-14 md:py-20">
+      <section id="contact" className="mx-auto max-w-4xl px-4 py-10 md:py-14 scroll-mt-36">
         <FadeInSection>
         <div className="rounded-3xl border border-stone-200 bg-white p-8 shadow-lg md:p-12">
-          <h2 className="text-center text-3xl font-bold tracking-tight text-stone-900 md:text-4xl">
+          <h2 className="font-serif text-center text-3xl font-bold tracking-tight text-stone-900 md:text-4xl">
             Let&apos;s Plan Your Event
           </h2>
           <p className="mx-auto mt-4 max-w-lg text-center text-lg text-stone-600">
@@ -208,7 +212,7 @@ export default function Theme3Home() {
           <div className="mt-10 flex flex-wrap justify-center gap-4">
             <a
               href="mailto:pamjrmccarthy@gmail.com"
-              className="rounded-full bg-amber-600 px-8 py-3 text-sm font-semibold text-white hover:bg-amber-700"
+              className="rounded-full bg-amber-700 px-8 py-3 text-sm font-semibold text-white hover:bg-amber-800"
             >
               pamjrmccarthy@gmail.com
             </a>

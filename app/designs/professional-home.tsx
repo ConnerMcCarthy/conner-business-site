@@ -29,16 +29,19 @@ export default function Theme7Home() {
         overlay={siteContent.splitSection.overlay}
       />
 
-      <div id="contact" aria-hidden="true" className="relative -top-28" />
-
       <DarkBenefitsBand
-        id="pricing"
+        id="benefits"
         heading={siteContent.benefitsBand.heading}
         benefits={siteContent.benefitsBand.benefits}
         cta={siteContent.benefitsBand.cta}
       />
 
-      <Footer id="client-center" logo={siteContent.brand.logo} links={siteContent.footer.links} />
+      <Footer
+        id="contact"
+        logo={siteContent.brand.logo}
+        links={siteContent.footer.links}
+        contact={siteContent.footer.contact}
+      />
     </main>
   );
 }

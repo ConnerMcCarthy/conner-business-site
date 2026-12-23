@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useSearchParams, useRouter, usePathname } from "next/navigation";
+import Link from "next/link";
 import ThemeSwitcher from "./ThemeSwitcher";
 import Theme1Home from "./designs/simple-home";
 import Theme2Home from "./designs/contractor-home";
@@ -10,8 +11,9 @@ import Theme4Home from "./designs/local-service-home";
 import Theme5Home from "./designs/portfolio-home";
 import Theme6Home from "./designs/custom-home";
 import Theme7Home from "./designs/professional-home";
+import Theme8Home from "./designs/restaurant-home";
 
-type Theme = "theme1" | "theme2" | "theme3" | "theme4" | "theme5" | "theme6" | "theme7";
+type Theme = "theme1" | "theme2" | "theme3" | "theme4" | "theme5" | "theme6" | "theme7" | "theme8";
 
 const THEME_PAGES: Record<Theme, React.ReactNode> = {
   theme1: <Theme1Home />,
@@ -21,9 +23,10 @@ const THEME_PAGES: Record<Theme, React.ReactNode> = {
   theme5: <Theme5Home />,
   theme6: <Theme6Home />,
   theme7: <Theme7Home />,
+  theme8: <Theme8Home />,
 };
 
-const THEMES: Theme[] = ["theme1", "theme2", "theme3", "theme4", "theme5", "theme6", "theme7"];
+const THEMES: Theme[] = ["theme1", "theme2", "theme3", "theme4", "theme5", "theme6", "theme7", "theme8"];
 
 export default function ClientThemeShell() {
   const searchParams = useSearchParams();
@@ -77,10 +80,15 @@ export default function ClientThemeShell() {
 
   return (
     <>
-      <header className="topbar">
-        <div className="brand text-xl">Samples</div>
-        <ThemeSwitcher theme={theme} onChange={applyTheme} onContactClick={goToContact} />
-      </header>
+      {/* Sample switcher bar only shows while viewing a sample, not on the main homepage */}
+      {mounted && theme !== "theme1" && (
+        <header className="topbar">
+          <Link href="/samples" className="brand text-base hover:underline">
+            ← <span className="hidden sm:inline">All </span>Samples
+          </Link>
+          <ThemeSwitcher theme={theme} onChange={applyTheme} onContactClick={goToContact} />
+        </header>
+      )}
 
       {mounted ? THEME_PAGES[theme] : THEME_PAGES.theme1}
     </>

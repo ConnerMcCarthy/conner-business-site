@@ -89,7 +89,7 @@ export default function WebsitesPage() {
             Sites built and hosted by Conner McCarthy.
           </p>
 
-          <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2">
+          <div className="mt-8 grid grid-cols-1 gap-3.5 min-[901px]:grid-cols-3">
             {WEBSITES.map((site) => (
               <SiteCard key={site.url} {...site} />
             ))}
