@@ -40,7 +40,7 @@ export type IntakeRequestBody = {
 
 // --- Pricing tier guidance (internal) ---
 const PRICING = {
-  Basic: { base: 50, low: 35, high: 65 },
+  Basic: { base: 50, low: 15, high: 65 },
   Starter: { base: 80, low: 65, high: 95 },
   Growth: { base: 115, low: 95, high: 135 },
   Pro: { base: 165, low: 135, high: 195 },
@@ -187,7 +187,7 @@ function estimatePricing(lead: LeadUpdates): PricingEstimate {
 }
 
 // Example lead inputs → tier (for verification):
-// 1) { websiteDescription: "single page site", mustHaveFeatures: [] } or single-page + 1 simple feature => Basic ($35–$65)
+// 1) { websiteDescription: "single page site", mustHaveFeatures: [] } or single-page + 1 simple feature => Basic ($15–$65)
 // 2) { websiteDescription: "one page website", mustHaveFeatures: ["contact form", "blog"] } => Starter ($65–$95)
 // 3) { websiteDescription: "multi-page business website", mustHaveFeatures: ["smart intake", "smart faq"] } => Growth ($95–$135)
 // 4) { websiteDescription: "LMS platform" } or { mustHaveFeatures: ["login", "dashboard", "SQL", "backups"] } => Pro ($135–$195)
