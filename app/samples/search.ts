@@ -1,7 +1,14 @@
 export type SearchFields = { name: string; category: string; place: string; description: string; keywords: string };
 
 const STOP = new Set(["a", "an", "and", "the", "for", "of", "in", "at", "to", "with", "my", "near", "site", "website", "webpage", "page", "business", "company"]);
-const STATES: Record<string, string> = { NC: "north carolina", SC: "south carolina" };
+const STATES: Record<string, string> = {
+  NC: "north carolina", SC: "south carolina", TN: "tennessee", VA: "virginia", PA: "pennsylvania",
+  AK: "alaska", AL: "alabama", AR: "arkansas", AZ: "arizona", CA: "california", CO: "colorado",
+  FL: "florida", ID: "idaho", IL: "illinois", IN: "indiana", KS: "kansas", KY: "kentucky",
+  LA: "louisiana", MA: "massachusetts", MD: "maryland", ME: "maine", MI: "michigan", MO: "missouri",
+  NH: "new hampshire", NJ: "new jersey", NY: "new york", OH: "ohio", OK: "oklahoma", OR: "oregon",
+  TX: "texas", WA: "washington",
+};
 
 // "Bakeries" and "bakery" should match, and so should "décor" and "decor"
 function words(text: string): string[] {
@@ -15,11 +22,11 @@ function words(text: string): string[] {
 }
 
 function fields(item: SearchFields): [number, string[]][] {
-  const state = item.place.match(/\b(NC|SC)$/)?.[1];
+  const state = item.place.match(/\b([A-Z]{2})$/)?.[1];
   return [
     [8, words(item.category)],
     [6, words(item.name)],
-    [3, words(`${item.place} ${state ? STATES[state] : ""}`)],
+    [3, words(`${item.place} ${(state && STATES[state]) || ""}`)],
     [3, words(item.keywords)],
     [2, words(item.description)],
   ];

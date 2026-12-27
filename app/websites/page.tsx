@@ -58,10 +58,10 @@ export default function WebsitesPage() {
     <main className="min-h-screen bg-gradient-to-b from-blue-50 via-blue-50/95 to-blue-100">
       <header className="sticky top-0 z-30 border-b border-slate-200/60 bg-white/70 backdrop-blur">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
-          <div className="flex items-center gap-2">
+          <Link href="/" className="flex items-center gap-2 rounded-xl transition-opacity duration-200 hover:opacity-75">
             <Image
               src="/conner-headshot-v2.png"
-              alt="Conner McCarthy"
+              alt=""
               width={40}
               height={40}
               className="h-10 w-10 rounded-xl object-cover ring-1 ring-slate-200"
@@ -70,7 +70,7 @@ export default function WebsitesPage() {
               <div className="text-sm font-semibold">Conner McCarthy Websites</div>
               <div className="text-xs text-slate-500">Web design and Hosting</div>
             </div>
-          </div>
+          </Link>
           <Link
             href="/"
             className="rounded-full border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 transition-all duration-200 hover:border-slate-400 hover:bg-slate-50"

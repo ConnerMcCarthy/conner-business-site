@@ -58,10 +58,10 @@ export default function Theme1Home() {
         style={{ top: "var(--topbar-height)" }}
       >
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3">
-          <div className="flex items-center gap-2">
+          <Link href="/" className="flex items-center gap-2 rounded-xl transition-opacity duration-200 hover:opacity-75">
             <Image
               src="/conner-headshot-v2.png"
-              alt="Conner McCarthy"
+              alt=""
               width={48}
               height={48}
               className="h-12 w-12 rounded-xl object-cover ring-1 ring-slate-200"
@@ -70,7 +70,7 @@ export default function Theme1Home() {
               <div className="text-sm font-semibold">Conner McCarthy Websites</div>
               <div className="text-xs text-slate-500">Web design and Hosting</div>
             </div>
-          </div>
+          </Link>
 
           <nav className="flex items-center gap-2 text-sm">
             <a 
