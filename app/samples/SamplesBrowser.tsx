@@ -77,19 +77,16 @@ function Grid({ items }: { items: SiteItem[] }) {
   );
 }
 
-export default function SamplesBrowser({ sites, initialQuery, initialAll }: { sites: SiteItem[]; initialQuery: string; initialAll: boolean }) {
+export default function SamplesBrowser({ sites, initialQuery }: { sites: SiteItem[]; initialQuery: string }) {
   const [query, setQuery] = useState(initialQuery);
-  const [showAll, setShowAll] = useState(initialAll);
   const searching = query.trim() !== "";
   const { results, exact } = search([...SAMPLES, ...sites, ...LIVE], query);
 
   // Keep the search in the address, so the Back button returns to the same results
-  function update(nextQuery: string, nextAll: boolean) {
+  function update(nextQuery: string) {
     setQuery(nextQuery);
-    setShowAll(nextAll);
     const params = new URLSearchParams();
     if (nextQuery.trim()) params.set("q", nextQuery.trim());
-    if (nextAll) params.set("all", "1");
     window.history.replaceState(null, "", params.size ? `/samples?${params}` : "/samples");
   }
 
@@ -138,7 +135,7 @@ export default function SamplesBrowser({ sites, initialQuery, initialAll }: { si
               maxLength={80}
               autoComplete="off"
               placeholder="Try food truck or contractor"
-              onChange={(e) => update(e.target.value, showAll)}
+              onChange={(e) => update(e.target.value)}
               className="w-full rounded-full border border-slate-400 bg-white px-5 py-3 text-base text-slate-900 placeholder:text-slate-500 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/30"
             />
           </form>
@@ -152,34 +149,22 @@ export default function SamplesBrowser({ sites, initialQuery, initialAll }: { si
               {results.length === 0 && (
                 <button
                   type="button"
-                  onClick={() => update("", true)}
+                  onClick={() => update("")}
                   className="mt-4 rounded-full bg-blue-600 px-6 py-3 text-sm font-semibold text-white transition-colors duration-200 hover:bg-blue-700"
                 >
-                  View all
+                  Clear search
                 </button>
               )}
             </>
           ) : (
             <>
               <Grid items={SAMPLES} />
-              {showAll && sites.length > 0 && (
+              {sites.length > 0 && (
                 <section id="all-samples" className="mt-12">
                   <h2 className="text-xl font-semibold tracking-tight text-slate-900">More samples</h2>
                   <p className="mt-2 text-sm text-slate-500">Design samples made with real local businesses in mind.</p>
                   <Grid items={sites} />
                 </section>
-              )}
-              {sites.length > 0 && (
-                <div className="mt-8 text-center">
-                  <button
-                    type="button"
-                    aria-expanded={showAll}
-                    onClick={() => update("", !showAll)}
-                    className="rounded-full bg-blue-600 px-6 py-3 text-sm font-semibold text-white transition-colors duration-200 hover:bg-blue-700"
-                  >
-                    {showAll ? "Show fewer" : "View all"}
-                  </button>
-                </div>
               )}
             </>
           )}

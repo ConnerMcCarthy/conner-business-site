@@ -38,7 +38,7 @@ async function getSites(): Promise<SiteItem[]> {
   }
 }
 
-export default async function SamplesPage({ searchParams }: { searchParams: Promise<{ q?: string | string[]; all?: string | string[] }> }) {
-  const [{ q, all }, sites] = await Promise.all([searchParams, getSites()]);
-  return <SamplesBrowser sites={sites} initialQuery={typeof q === "string" ? q.slice(0, 80) : ""} initialAll={all === "1"} />;
+export default async function SamplesPage({ searchParams }: { searchParams: Promise<{ q?: string | string[] }> }) {
+  const [{ q }, sites] = await Promise.all([searchParams, getSites()]);
+  return <SamplesBrowser sites={sites} initialQuery={typeof q === "string" ? q.slice(0, 80) : ""} />;
 }

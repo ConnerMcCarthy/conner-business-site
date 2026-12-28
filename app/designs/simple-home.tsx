@@ -116,52 +116,20 @@ export default function Theme1Home() {
                 Small-business websites, built with care
               </div>
 
-              {/* Left: headline, subtitle, quote CTA. Right (desktop only): stacked buttons centered against the whole left column */}
-              <div className="mt-10 flex items-center justify-between gap-8">
-                <div className="min-w-0">
-                  <h1 className="text-3xl font-semibold leading-tight tracking-tight md:text-5xl">
-                    Professional Modern Websites
-                  </h1>
-
-                  <p className="mt-4 text-base leading-relaxed text-slate-600 md:text-lg">
-                    Fast, clean, mobile-first sites for real people and real businesses.
-                  </p>
-
-                  <div className="mt-7 flex flex-wrap gap-3">
-                    <a
-                      className="inline-flex items-center justify-center rounded-full bg-slate-900 px-5 py-3 text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:bg-slate-800 hover:scale-105 hover:shadow-lg hover:-translate-y-0.5"
-                      href="#contact"
-                    >
-                      Get a quote
-                    </a>
-                    <Link
-                      href="/websites"
-                      className="lg:hidden inline-flex items-center gap-2 rounded-full bg-blue-600 px-5 py-3 text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:bg-blue-700 hover:scale-105 hover:shadow-md"
-                    >
-                      View Live Websites ↗
-                    </Link>
-                    <Link
-                      href="/samples"
-                      className="lg:hidden inline-flex items-center gap-2 rounded-full bg-blue-600 px-5 py-3 text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:bg-blue-700 hover:scale-105 hover:shadow-md"
-                    >
-                      View Samples →
-                    </Link>
-                  </div>
-                </div>
-
-                <div className="hidden lg:flex flex-shrink-0 flex-col items-stretch gap-3">
-                  <Link
-                    href="/websites"
-                    className="inline-flex items-center justify-center gap-2 rounded-full bg-blue-600 px-6 py-3 text-base font-semibold text-white shadow-sm transition-all duration-200 hover:bg-blue-700 hover:scale-105 hover:shadow-md"
+              <div className="mt-10">
+                <h1 className="text-3xl font-semibold leading-tight tracking-tight md:text-5xl">
+                  Professional Modern Websites
+                </h1>
+                <p className="mt-4 text-base leading-relaxed text-slate-600 md:text-lg">
+                  Fast, clean, mobile-first sites for real people and real businesses.
+                </p>
+                <div className="mt-7 flex flex-wrap gap-3">
+                  <a
+                    className="inline-flex items-center justify-center rounded-full bg-slate-900 px-5 py-3 text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:bg-slate-800 hover:scale-105 hover:shadow-lg hover:-translate-y-0.5"
+                    href="#contact"
                   >
-                    View Live Websites ↗
-                  </Link>
-                  <Link
-                    href="/samples"
-                    className="inline-flex items-center justify-center gap-2 rounded-full bg-blue-600 px-6 py-3 text-base font-semibold text-white shadow-sm transition-all duration-200 hover:bg-blue-700 hover:scale-105 hover:shadow-md"
-                  >
-                    View Samples →
-                  </Link>
+                    Get a quote
+                  </a>
                 </div>
               </div>
 
@@ -228,6 +196,28 @@ export default function Theme1Home() {
           </div>
         </div>
         </FadeInSection>
+      </section>
+
+      <section aria-labelledby="portfolio-title" className="mx-auto mt-6 max-w-6xl px-4">
+        <div className="flex flex-col items-center gap-5 rounded-3xl border border-indigo-100 bg-gradient-to-r from-sky-50 to-indigo-100 px-6 py-7 shadow-sm md:flex-row md:justify-between md:px-12">
+          <h2 id="portfolio-title" className="text-2xl font-semibold tracking-tight text-slate-900">
+            Explore my work
+          </h2>
+          <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
+            <Link
+              href="/websites"
+              className="inline-flex items-center justify-center gap-2 rounded-full border border-indigo-200 bg-white px-6 py-3 text-sm font-semibold text-indigo-700 shadow-sm transition hover:border-indigo-400 hover:shadow-md focus-visible:outline-offset-4"
+            >
+              View Live Websites <span aria-hidden>↗</span>
+            </Link>
+            <Link
+              href="/samples"
+              className="inline-flex items-center justify-center gap-2 rounded-full bg-indigo-600 px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700 hover:shadow-md focus-visible:outline-offset-4"
+            >
+              View Samples <span aria-hidden>→</span>
+            </Link>
+          </div>
+        </div>
       </section>
 
       {/* Sample sites – 3 cards with pictures linking to sample sites */}
